@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+set -eu
+root=$(dirname "$(readlink -f "$0")")
+python_bin="$root/.venv/bin/python"
+if [[ $root == /usr/lib/statik ]]; then
+  python_bin=/usr/bin/python3
+  export STATIK_NATIVE=1
+  # Omarchy ships yt-dlp as an importable zipapp. Arch also supports site-packages.
+  unset PYTHONHOME
+  export PYTHONNOUSERSITE=1 PYTHONPATH=/usr/bin/yt-dlp
+  export PATH="$root/bin:$PATH"
+  if [[ ${1:-} == --setup ]]; then
+    exec "$root/setup-widget.sh"
+  fi
+  if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} && -n ${WAYLAND_DISPLAY:-} ]]; then
+    case "${1:-}" in
+      ""|--window|--inline)
+        if [[ ! -f ${XDG_STATE_HOME:-$HOME/.local/state}/ytm-tui/native-widget-setup ]] &&
+           ! "$root/setup-widget.sh" --auto >/dev/null; then
+          notify-send 'STATIK Player' 'Bar setup needs attention. Run statik-player --setup from an Omarchy terminal.' || true
+        fi
+        ;;
+    esac
+  fi
+else
+  export PATH="$root/.venv/bin:$PATH"
+fi
+runtime="${XDG_RUNTIME_DIR:-/run/user/$UID}/ytm-tui"
+case "${1:-}" in
+  ""|--attach|--foot|--window|--bar)
+    if [[ -f $runtime/lock ]] &&
+       ! tmux -S "$runtime/player.sock" has-session -t statik 2>/dev/null &&
+       ! flock -n "$runtime/lock" true; then
+      message='STATIK is already open in a terminal. Use that window or quit it first.'
+      printf '%s\n' "$message" >&2
+      if command -v notify-send >/dev/null; then
+        notify-send 'STATIK Player' "$message" || true
+      fi
+      exit 1
+    fi
+    ;;
+esac
+if [[ ${1:-} == --card-resume ]]; then
+  [[ ${2:-} =~ ^(local|youtube)-[a-f0-9]{24}$ ]] || exit 2
+  export STATIK_CARD_RESUME="$2"
+  set -- --background
+elif [[ ${1:-} == --card-play ]]; then
+  export STATIK_CARD_RESUME=play
+  set -- --background
+fi
+if [[ ${1:-} == --attach || ${1:-} == --background ]]; then
+  mkdir -p -m 700 "$runtime"
+  unset TMUX TMUX_PANE
+  export STATIK_DEDICATED=1 STATIK_SESSION=1
+  server=(tmux -S "$runtime/player.sock" -f "$root/statik.tmux.conf")
+  if [[ $1 == --background ]]; then
+    # A later attach should open directly on the player, even during login.
+    export STATIK_SPLASH=0
+    exec "${server[@]}" new-session -d -s statik -x 110 -y 34 -- "$python_bin" "$root/app.py"
+  fi
+  # The TUI outlives Foot, so refresh the window owner on every attach.
+  printf '%s\n' "$PPID" > "$runtime/foot.pid"
+  exec "${server[@]}" new-session -A -D -s statik -- "$python_bin" "$root/app.py"
+fi
+if [[ ${1:-} == --version ]]; then
+  exec "$python_bin" -c 'import sys, tomllib; print("STATIK", tomllib.load(open(sys.argv[1], "rb"))["project"]["version"])' "$root/pyproject.toml"
+fi
+if [[ ${NO_COLOR:-} == 1 && ${PAGER:-} == cat ]]; then unset NO_COLOR PAGER; fi
+if [[ $# == 0 && -n ${HYPRLAND_INSTANCE_SIGNATURE:-} && -S ${XDG_RUNTIME_DIR:-/run/user/$UID}/ytm-tui/control && -S ${XDG_RUNTIME_DIR:-/run/user/$UID}/ytm-tui/player.sock ]]; then
+  set -- --window
+fi
+if [[ ${1:-} == --bar || ${1:-} == --window ]]; then
+  if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} && -n ${WAYLAND_DISPLAY:-} ]] && command -v foot >/dev/null; then
+    exec "$python_bin" "$root/window.py" "$1"
+  fi
+  set -- --foot
+fi
+if [[ ${1:-} == --foot || ( $# == 0 && ( ${TERM:-} == alacritty* || -n ${ALACRITTY_WINDOW_ID:-} ) ) ]]; then
+  if command -v foot >/dev/null && [[ -n ${WAYLAND_DISPLAY:-} ]]; then
+    # Keep colored cells almost opaque over bright wallpapers.
+    export STATIK_DEDICATED=1
+    mode=--inline
+    if [[ -n ${HYPRLAND_INSTANCE_SIGNATURE:-} ]]; then mode=--attach; fi
+    exec foot -o colors-dark.alpha=0.99 -o colors-dark.alpha-mode=all \
+      -o colors-light.alpha=0.99 -o colors-light.alpha-mode=all \
+      --term=foot --app-id=ytm-tui --title="STATIK Player" "$root/ytm" "$mode"
+  fi
+  if [[ ${1:-} == --foot ]]; then exec omarchy-launch-tui --title="STATIK Player" "$root/ytm" --inline; fi
+fi
+if [[ $# -gt 0 && $1 != --inline ]]; then
+  exec "$python_bin" -c 'import os, socket, sys
+with socket.socket(socket.AF_UNIX) as s:
+    try: s.connect(os.environ.get("XDG_RUNTIME_DIR",f"/run/user/{os.getuid()}")+"/ytm-tui/control")
+    except OSError: sys.exit(1)
+    s.sendall(sys.argv[1].encode())' "$1"
+fi
+exec "$python_bin" "$root/app.py"

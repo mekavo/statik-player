@@ -1,0 +1,104 @@
+Screen { background: $cover-base; color: #f6f6fc; }
+#top { height: 3; background: $cover-bar; align-vertical: middle; }
+#brand {width:24; height:3; align: center middle;}
+#brand-deck {width:12; height:3;}
+#wordmark {width:10; height:3; content-align:center middle; text-style:bold; color:$cover-accent;}
+.compact #brand {width:20;}
+.compact #brand-deck {width:11;}
+.compact #wordmark {width:9;}
+#account { width: 18; color: $cover-detail; text-align: center; }
+Input, Input:focus { width: 1fr; height: 3; border: none; padding: 1 2; background: $cover-field; }
+Input:focus { background: $cover-focus; }
+#body {height: 1fr;}
+OptionList { background: transparent; border: none; padding: 0; scrollbar-size: 1 1; scrollbar-color: $cover-scroll; scrollbar-background: $cover-base; }
+OptionList:focus {border: none;}
+OptionList > .option-list--option-highlighted {background:$cover-field;}
+OptionList:focus > .option-list--option-highlighted {background:$cover-selected; text-style:bold;}
+OptionList > .option-list--option-hover {background:$cover-hover;}
+#nav { width: 24; background: $cover-side; padding: 1 1; }
+#nav:focus {border-left: thick $cover-accent; padding:1 1 1 0;}
+#center { width: 1fr; padding: 0 1; }
+#heading {height:3; padding: 1 1; text-style:bold; color:$cover-accent;}
+#songs {height:1fr; color:$cover-detail;}
+#nav {color:$cover-accent;}
+#songs > .option-list--option-highlighted {color:$cover-detail;}
+#nav > .option-list--option-highlighted {color:$cover-accent;}
+#songs > .option-list--option {padding:0 0 1 0;}
+#deck {dock:bottom; width:1fr; height:7; background:$cover-side; padding:0 1; align-vertical:middle;}
+#deck-details {width:1fr; height:1fr; align-vertical:middle; padding:0 1;}
+#caption {height:1; text-style:bold; color:$cover-accent; text-wrap:nowrap; text-overflow:ellipsis;}
+#art {height:auto; text-align:center; color:$cover-accent;}
+#info {height:auto; max-height:5;}
+#up {width:32; height:1fr; padding:0 1;}
+.compact #up, .short #up {display:none;}
+.short #deck {height:4;}
+.short #info {max-height:3;}
+.short #heading {height:1; padding:0 1;}
+.very-short #deck {height:3;}
+.very-short #info {max-height:2;}
+.side-deck #deck {dock:none; layout:vertical; width:38; height:1fr; padding:0 2; align:center top;}
+.side-deck #deck-details {height:auto; padding:1 0 0 0;}
+.side-deck #caption, .side-deck #info {text-align:center;}
+.side-deck #up {width:1fr; margin-top:1;}
+#transport {height:7; background:$cover-bar; padding:0 1;}
+#keys {height:1; color:#b3b9d0; background:$cover-side;}
+#help {display:none; color:#c3c9df; overflow-y:auto; height:1fr;}
+.small #brand {display:none;}
+.compact #nav {width:20;}
+.small #nav {width:18;}
+#account {margin-top:1;}
+#help {width:1fr;}
+#now {height:3;}
+#track {width:1fr; padding:0 1;}
+#status, #song-title, #song-artist {height:1; text-overflow:ellipsis; text-wrap:nowrap;}
+#status {color:$cover-accent; text-style:bold;}
+#song-title {color:#f6f6fc; text-style:bold;}
+#song-artist {color:$cover-detail;}
+#meter {pointer:pointer; width:30%; max-width:37; height:3; content-align:center middle; color:$cover-accent;}
+#scrub {height:1;}
+#elapsed, #duration {width:8; color:$cover-detail;}
+#duration {text-align:right;}
+#timeline {width:1fr; height:1; pointer:pointer;}
+#timeline:hover {background:$cover-focus;}
+#controls {height:3; align:center middle;}
+PlaybackButton, #volume {height:3; content-align:center middle; text-style:bold;}
+/* Half-cell edges keep two rows of color around a centered icon. */
+PlaybackButton {border-top:outer $cover-bar; border-bottom:outer $cover-bar; width:12; margin-right:1; background:$cover-field; color:$cover-detail; pointer:pointer;}
+#toggle {width:14; background:$cover-accent; color:$cover-base;}
+PlaybackButton.active {background:$cover-selected; color:$cover-accent;}
+PlaybackButton:hover, #toggle:hover, PlaybackButton.active:hover {background:$cover-detail; color:$cover-base;}
+#volume {width:6; color:#f6f6fc;}
+#mute {width:8;}
+#volume-down, #volume-up {width:4; margin:0;}
+.narrow #shuffle, .narrow #repeat {width:5;}
+.narrow #previous, .narrow #next {width:7;}
+.narrow #toggle {width:11;}
+.narrow #mute {width:6;}
+.narrow #volume {width:5;}
+.small PlaybackButton {margin:0;}
+.small #previous, .small #next, .small #shuffle, .small #repeat {width:4;}
+.small #toggle {width:10;}
+.small #volume-down, .small #volume-up {width:3;}
+.small #mute {width:5;}
+.tiny #shuffle, .tiny #repeat, .tiny #meter {display:none;}
+.short PlaybackButton {border:none;}
+.short #transport {height:5;}
+.short #controls, .short PlaybackButton, .short #volume {height:1;}
+#guide {height:auto; padding:0 1;}
+#settings {height:2; color:$cover-accent; text-style:bold underline; pointer:pointer;}
+#settings:hover {color:$cover-detail;}
+.mini #top, .mini #body #center, .mini #body #nav, .mini #up, .mini #caption {display:none;}
+.mini #body #deck {dock:none; layout:vertical; height:1fr; align:center middle;}
+.mini #deck-details {height:auto; padding:0;}
+.mini #info {max-height:3; text-align:center;}
+#source {width:15; height:1; margin-top:1; text-align:center; background:$cover-field; color:$cover-detail; pointer:pointer;}
+#source:hover {background:$cover-detail; color:$cover-base;}
+.compact-header #account {display:none;}
+#guide-logo {width:95%; max-width:72; height:auto; margin-bottom:1;}
+#setup-logo {width:22; height:auto; margin:0 1;}
+#hide {width:6; height:3; border-top:outer $cover-bar; border-bottom:outer $cover-bar; content-align:center middle; background:$cover-accent; color:$cover-base; text-style:bold; pointer:pointer;}
+#hide:hover {background:$cover-detail; color:$cover-base;}
+#mix {width:4;}
+.mix-wide #mix {width:9;}
+.small #mix {width:2;}
+.tiny #mix {display:none;}

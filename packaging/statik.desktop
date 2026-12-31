@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=STATIK Player
+Comment=Local and YouTube Music player
+Exec=/usr/bin/statik-player --window
+Icon=statik
+Terminal=false
+Categories=AudioVideo;Audio;Player;

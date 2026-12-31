@@ -1,0 +1,41 @@
+pkgname=statik-player
+pkgver=1.0.0
+pkgrel=15
+pkgdesc='Terminal music player and Omarchy mini-player'
+arch=('x86_64')
+url='https://github.com/mekavo/statik-player'
+license=('MIT' 'CC-BY-SA-2.5')
+depends=('python>=3.14' 'python<3.15' bash coreutils util-linux nodejs mpv foot tmux
+         playerctl libpulse wireplumber pulse-native-provider dbus xdg-utils
+         glycin bubblewrap python-gobject gdk-pixbuf2 imagemagick firefox libnotify
+         'python-textual>=8.2' 'python-textual<9' 'python-mutagen>=1.47'
+         'python-ytmusicapi=1.12.4' 'yt-dlp>=2026.12.6' python-secretstorage
+         python-requests 'python-dbus-fast>=5.2' python-pycryptodomex
+         python-brotli python-websockets python-certifi python-urllib3)
+makedepends=(bubblewrap)
+optdepends=('omarchy: application window controls and mini-player integration')
+options=(!strip !debug)
+source=(statik-source.tar.gz)
+sha256sums=('SOURCE_SHA256')
+
+package() {
+    cd "$srcdir/statik"
+    local app="$pkgdir/usr/lib/statik"
+    install -dm755 "$app" "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses/statik-player"
+    install -m644 *.py "$app/"
+    rm "$app"/test_*.py
+    install -m644 pyproject.toml uv.lock theme.tcss statik.tmux.conf "$app/"
+    install -m755 ytm setup-widget.sh "$app/"
+    cp -a --no-preserve=ownership assets statik.player "$app/"
+    # The build checkout may be private. Installed data must be user-readable.
+    find "$app/assets" "$app/statik.player" -type d -exec chmod 755 {} +
+    find "$app/assets" "$app/statik.player" -type f -exec chmod a+r {} +
+    install -Dm755 packaging/yt-dlp "$app/bin/yt-dlp"
+    ln -s /usr/lib/statik/ytm "$pkgdir/usr/bin/statik-player"
+    install -Dm644 packaging/statik.desktop "$pkgdir/usr/share/applications/statik-player.desktop"
+    install -Dm644 assets/turntable.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/statik.png"
+    install -m644 LICENSE "$pkgdir/usr/share/licenses/statik-player/LICENSE"
+    install -Dm644 statik.player/NOTICE.md "$pkgdir/usr/share/licenses/statik-player/NOTICE.md"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/statik-player/README.md"
+    install -Dm644 packaging/INSTALL.md "$pkgdir/usr/share/doc/statik-player/packaging/INSTALL.md"
+}

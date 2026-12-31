@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+.local-build/
+.env
+.env.*
+*.pem
+*.key
+*.log
+cookies*.txt
+auth.json
+browser.json
+oauth.json

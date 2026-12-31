@@ -1,0 +1,17 @@
+[project]
+name = "ytm-tui"
+version = "1.0.0"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "textual>=8.2,<9",
+    "mutagen>=1.47",
+    "ytmusicapi==1.12.4",
+    "yt-dlp[default]>=2026.12.6",
+    "secretstorage",
+    "requests",
+    "dbus-fast>=5.2.0",
+]
+
+[dependency-groups]
+dev = ["pytest","ruff"]

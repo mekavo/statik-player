@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "statik.player",
+  "name": "STATIK Mini Player",
+  "version": "1.0.0",
+  "author": "STATIK contributors",
+  "description": "Launch and control STATIK for local and YouTube Music playback",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {"displayName": "STATIK Mini Player", "description": "Playback and volume controls", "category": "Media", "allowMultiple": false, "defaultSection": "right"}
+}

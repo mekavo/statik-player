@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install STATIK Player</title>
+<main>
+<h1>Install STATIK Player on Omarchy</h1>
+<p>Obtain the native Arch package and its detached signature from the official STATIK release. Download the release signing public key and verify its full fingerprint through an independent, trusted source.</p>
+<pre>gpg --import statik-release-key.asc
+gpg --fingerprint
+gpg --verify statik-player-package.pkg.tar.zst.sig statik-player-package.pkg.tar.zst
+sudo pacman -U ./statik-player-package.pkg.tar.zst</pre>
+<p>Substitute the downloaded package's actual filename. Proceed only if GnuPG verifies the signature and reports the expected signing fingerprint. Pacman lists dependencies and asks for confirmation.</p>
+<p>Open the card again and choose Open STATIK Player. If it still offers installation, run <code>statik-player --version</code> in an Omarchy terminal and check that Pacman completed successfully.</p>
+<p>Choose a music folder for local playback, or press <kbd>i</kbd> to open the browser for YouTube Music sign-in.</p>
+</main>
+</html>
