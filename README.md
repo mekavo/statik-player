@@ -1,6 +1,27 @@
 # STATIK Player
 
-A terminal player for YouTube Music, podcasts and local libraries on Omarchy. **Version 1.0.0.** See the [release notes and checklist](RELEASE.md).
+**Analog soul. Digital sound.**
+
+Play YouTube Music, podcasts and local albums from the terminal on Omarchy. Pick a track, tuck the player into the bar and keep listening while you work.
+
+![STATIK showing a sample local music library, playlists and album art](docs/library.png)
+
+[Installation guide](packaging/INSTALL.md) · [Browser privacy](#browser-session) · [Release notes](RELEASE.md)
+
+## Start listening
+
+- **Bring your own music.** Press **F2** to choose a local folder. Browse albums and playlists without signing in.
+- **Connect YouTube Music.** Press **i** to review browser access and sign in. STATIK is an unofficial client.
+- **Stay on the keyboard.** Press **/** to search, **Space** to pause and **Ctrl+K** to find a command.
+
+<details>
+<summary>See the command palette</summary>
+
+![Searchable commands for playlists, queue, visualizer and audio presets](docs/commands.png)
+
+</details>
+
+## The player and the Omarchy bar
 
 Run `statik-player` (source installs may also have legacy aliases) or choose **STATIK** from Omarchy's launcher. One player runs per desktop session. Closing the dedicated Hyprland window leaves STATIK running in a private tmux session. The mini player can pause or resume playback, start a selected song or restore the last saved track without opening a window. Expand to reconnect an account or choose music if no track is available. Press **q** in the full player to stop playback and quit. Closing an inline terminal still ends its session. On Omarchy, click the turntable to toggle the mini player. Click the four-corner expand icon to open or restore the full player. Click the four inward-facing corners in the upper right or press **Shift+H** to hide the dedicated window while playback continues. Exit fullscreen first. The window shrinks toward the bar icon and expands back using Hyprland’s animations. Run `statik-player --window` to restore it if the bar is unavailable. Press **q** to quit.
 
