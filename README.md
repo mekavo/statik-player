@@ -113,7 +113,7 @@ The app uses yt-dlp to read cookies from a supported installed default browser, 
 
 ## Installation and checks
 
-The native Arch package uses Pacman to install dependencies and ships with its locked Python libraries. Choose app-first installation or start from the Omarchy Marketplace widget. [Native package installation and signature verification](packaging/INSTALL.md)
+The native Arch package uses Pacman to install dependencies and ships with its locked Python libraries. Choose app-first installation or start from the Omarchy Marketplace widget. [Native package installation and SHA-256 verification](packaging/INSTALL.md)
 
 ### Source installation
 

@@ -1,21 +1,17 @@
 # Install STATIK Player on Omarchy
 
-Use the [official STATIK release](https://github.com/mekavo/statik-player/releases/latest). Download the `statik-player-*.pkg.tar.zst` package, its same-named `.sig`, and the release public key. Compare the **full signing fingerprint** against a trusted independent source before trusting the key. The release must list that fingerprint and the SHA-256 digest of the package.
+Download `statik-player-1.0.0-16-x86_64.pkg.tar.zst` and `SHA256SUMS` from the [official v1.0.0 release](https://github.com/mekavo/statik-player/releases/tag/v1.0.0). Save both in an empty folder and open a terminal there.
 
-Use the actual downloaded package and signature filenames below. The key file name is an example.
+This package is unsigned. SHA-256 checks that the download matches the published file. Someone who replaces both the package and the checksum could defeat that check.
 
 ```bash
-gpg --import statik-release-key.asc
-gpg --fingerprint
-gpg --verify statik-player-1.0.0-15-x86_64.pkg.tar.zst.sig statik-player-1.0.0-15-x86_64.pkg.tar.zst
+grep -E '^[0-9a-f]{64}  statik-player-1[.]0[.]0-16-x86_64[.]pkg[.]tar[.]zst$' SHA256SUMS | sha256sum --check -
 ```
 
-Confirm that the verification succeeds with the expected signer. To let Pacman validate the adjacent signature too, add the verified key to its keyring and locally sign the verified fingerprint. Pacman uses its own keyring. Keep signature checking enabled.
+Proceed only if the named package reports `OK` with no errors. If the check fails, stop and download both files again. If your system requires signed local packages, keep that policy enabled and skip this installation.
 
 ```bash
-sudo pacman-key --add statik-release-key.asc
-sudo pacman-key --lsign-key YOUR_VERIFIED_FULL_FINGERPRINT
-sudo pacman -U ./statik-player-1.0.0-15-x86_64.pkg.tar.zst
+sudo pacman -U ./statik-player-1.0.0-16-x86_64.pkg.tar.zst
 ```
 
 Run the install on an up-to-date Omarchy system. Pacman resolves system dependencies and asks before installing. Pacman manages Python dependencies, including Omarchy’s yt-dlp. Keep the Omarchy repository enabled and perform full system upgrades. The source installer still uses the Python lockfile. It currently targets Arch x86_64 with Python 3.14. Upgrade STATIK along with a future Python minor-version upgrade.
@@ -41,4 +37,4 @@ To restore the frozen source RC6 release, remove the native package first, back 
 
 ## Release preparation
 
-Build with `packaging/build-arch.sh OUTPUT_DIRECTORY` on Arch with Python 3.14, Bubblewrap, makepkg and fakeroot. Build from reviewed source. Test the exact output before signing. The release owner signs the finished package with the designated OpenPGP key and uploads the package, signature, checksum, public key, and these instructions to the GitHub release. Keep the signing private key outside the development and packaging environments.
+Build with `packaging/build-arch.sh OUTPUT_DIRECTORY` in an isolated Arch environment with Python 3.14, Bubblewrap, makepkg and fakeroot. Generate `SHA256SUMS` from the final package and source archive. Test the exact files, then verify the downloaded release assets against those hashes.

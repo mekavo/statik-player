@@ -4,6 +4,10 @@ This release includes the native Arch package, the Omarchy mini player, and sand
 
 The updated 1.0.0 candidate keeps Now Playing on the right in wide windows and moves it above the transport in narrow or short windows. The close icon hides the player while audio continues. The bar uses a taller white turntable icon.
 
+## Release candidate 16
+
+- Arch revision 1.0.0-16 documents SHA-256 checks for the unsigned package in the installer guide and widget help. The player code is unchanged from RC15.
+
 ## Release candidate 15
 
 - Arch revision 1.0.0-15 includes the full-resolution cover and tmux repaint fixes, improved browser handoff, playback controls, library caching and launcher setup.

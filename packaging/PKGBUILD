@@ -1,6 +1,6 @@
 pkgname=statik-player
 pkgver=1.0.0
-pkgrel=15
+pkgrel=16
 pkgdesc='Terminal music player and Omarchy mini-player'
 arch=('x86_64')
 url='https://github.com/mekavo/statik-player'
